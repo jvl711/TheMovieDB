@@ -3,9 +3,9 @@ package jvl.tmdb;
 
 public class Version
 {
-    private final static String BUILDTIME = "03/24/2024 09:09:10";
-    private final static String BUILDNUMBER = "230";
-    private final static String VERSION = "1.0.6";
+    private final static String BUILDTIME = "08/25/2025 18:19:57";
+    private final static String BUILDNUMBER = "494";
+    private final static String VERSION = "1.0.7";
     
     public static String getVersion()
     {

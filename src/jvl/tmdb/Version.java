@@ -3,8 +3,8 @@ package jvl.tmdb;
 
 public class Version
 {
-    private final static String BUILDTIME = "08/25/2025 18:19:57";
-    private final static String BUILDNUMBER = "494";
+    private final static String BUILDTIME = "12/08/2025 16:28:08";
+    private final static String BUILDNUMBER = "646";
     private final static String VERSION = "1.0.7";
     
     public static String getVersion()

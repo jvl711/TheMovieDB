@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.Level;
+import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 import java.util.logging.StreamHandler;
@@ -80,12 +81,34 @@ public class TMDBRequestTest
         
         
         Logger.getLogger("jvl").setLevel(Level.FINE);
-        //Logger.getLogger("").setLevel(Level.FINE);
-        //Logger.getLogger("").setUseParentHandlers(false);
+        
+        ConsoleHandler handler = new ConsoleHandler();
+        handler.setLevel(Level.FINE);
+        Logger.getLogger("jvl").addHandler(handler);
+        Logger.getLogger("jvl").setLevel(Level.FINE);
     }
     
     @After
-    public void tearDown() {
+    public void tearDown() 
+    {
+    }
+    
+    /**
+     * Returns where a test saves a downloaded file for review: {@code build/test/output} by default, so it is
+     * ignored by git and removed by {@code ant clean}. The folder comes from the {@code test.output.dir} system
+     * property ({@code test-sys-prop.test.output.dir} in nbproject/project.properties); a relative path is resolved
+     * against the working directory, which is the TheMovieDB project folder under Ant and in the IDE test runner.
+     * The folder is created if needed.
+     * 
+     * @param fileName The file name to save
+     * @return The file in the output folder
+     */
+    private static File outputFile(String fileName)
+    {
+        File folder = new File(System.getProperty("test.output.dir", "build/test/output"));
+        folder.mkdirs();
+        
+        return new File(folder, fileName);
     }
     
     @Test
@@ -94,6 +117,9 @@ public class TMDBRequestTest
         //LOG.setLevel(Level.FINE);
         LOG.log(Level.FINE, "Fine Level");
         LOG.log(Level.INFO, "INFO Level");
+        ConsoleHandler handler = new ConsoleHandler();
+        handler.publish(new LogRecord(Level.INFO, "TEST"));
+        System.out.println("TEST");
         
     }
     
@@ -273,8 +299,8 @@ public class TMDBRequestTest
         System.out.println("Backdrops count: " + images.getBackdrops().size());
         System.out.println("Posterss count: " + images.getPosters().size());
         
-        images.getPoster().saveImage(new File("d:\\" + images.getPoster().getFileName()), 600);
-        images.getBackdrop().saveImage(new File("d:\\" + images.getBackdrop().getFileName()), 1920);
+        images.getPoster().saveImage(outputFile(images.getPoster().getFileName()), 600);
+        images.getBackdrop().saveImage(outputFile(images.getBackdrop().getFileName()), 1920);
     }
     
     @Test
@@ -311,7 +337,7 @@ public class TMDBRequestTest
         System.out.println("Posters size: " + images.getPosters().size());
         System.out.println("Backdrops size: " + images.getBackdrops().size());
         
-        images.getPoster().saveImage(new File("d:\\" + images.getPoster().getFileName()), 600);
+        images.getPoster().saveImage(outputFile(images.getPoster().getFileName()), 600);
     }
     
     @Test
@@ -326,7 +352,7 @@ public class TMDBRequestTest
         //System.out.println("Still size: " + images.getStills().size());
         //System.out.println("Get still url: " + images.getStill().getURL(600));
         
-        images.getStill().saveImage(new File("d:\\" + images.getStill().getFileName()), 1000);
+        images.getStill().saveImage(outputFile(images.getStill().getFileName()), 1000);
     }
     
     @Test

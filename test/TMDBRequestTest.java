@@ -10,14 +10,10 @@ import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
-import java.util.logging.SimpleFormatter;
-import java.util.logging.StreamHandler;
 import jvl.tmdb.ConfigAPI;
 import jvl.tmdb.MovieAPI;
 import jvl.tmdb.RateLimitException;
@@ -38,6 +34,8 @@ import jvl.tmdb.model.SearchResultMovie;
 import jvl.tmdb.model.SearchResultShow;
 import jvl.tmdb.model.SearchResults;
 import jvl.tmdb.model.Season;
+import jvl.tmdb.model.ShowContentRatings;
+import jvl.tmdb.model.ShowContentRating;
 import jvl.tmdb.model.TV;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -82,10 +80,10 @@ public class TMDBRequestTest
         
         Logger.getLogger("jvl").setLevel(Level.FINE);
         
-        ConsoleHandler handler = new ConsoleHandler();
-        handler.setLevel(Level.FINE);
-        Logger.getLogger("jvl").addHandler(handler);
-        Logger.getLogger("jvl").setLevel(Level.FINE);
+        //ConsoleHandler handler = new ConsoleHandler();
+        //handler.setLevel(Level.FINE);
+        //Logger.getLogger("jvl").addHandler(handler);
+        //Logger.getLogger("jvl").setLevel(Level.FINE);
     }
     
     @After
@@ -258,6 +256,19 @@ public class TMDBRequestTest
                 System.out.println("\t\tID: " + episode.getTmdbID());
             }
         }
+    }
+
+    @Test
+    public  void getShowContentRatings() throws IOException, RateLimitException
+    {
+        TMDBRequest request = new TMDBRequest(apikey);
+
+        ShowContentRatings ratings = TVAPI.getShowContentRatings(request, 1399, false);
+
+        System.out.println("Rating: " + ratings.getParentalRating());
+
+        
+        
     }
     
     @Test

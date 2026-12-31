@@ -4,6 +4,10 @@ package jvl.tmdb.model;
 import org.json.JSONObject;
 
 
+/**
+ * One movie from a movie search. It has only the basic fields; use the movie details call for the
+ * rest.
+ */
 public class SearchResultMovie 
 {
 
@@ -23,31 +27,53 @@ public class SearchResultMovie
     private double vote_average;
 
     
+    /**
+     * @return The release date as {@code YYYY-MM-DD}, or an empty string if unknown
+     */
     public String getReleaseDate()
     {
         return release_date;
     }
     
+    /**
+     * @return The movie summary
+     */
     public String getOverview()
     {
         return overview;
     }
     
+    /**
+     * @return True if TMDB marks the movie as adult content
+     */
     public boolean isAdult()
     {
         return adult;
     }
     
+    /**
+     * @return The title
+     */
     public String getTitle()
     {
         return title;
     }
     
+    /**
+     * @return The TMDB movie ID
+     */
     public int getTmdbID() 
     {
         return tmdb_id;
     }
     
+    /**
+     * Builds a result from one entry of the {@code results} array.
+     *
+     * @param data The JSON text of the entry
+     * @return The result
+     * @throws org.json.JSONException If {@code adult}, {@code overview}, {@code id}, {@code original_title}, {@code original_language}, {@code title}, {@code popularity}, {@code vote_count}, {@code video} or {@code vote_average} is missing
+     */
     public static SearchResultMovie parseString(String data)
     {
         SearchResultMovie resultMovie = new SearchResultMovie();

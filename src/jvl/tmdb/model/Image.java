@@ -12,6 +12,10 @@ import java.net.URL;
 import org.json.JSONObject;
 import javax.imageio.ImageIO;
 
+/**
+ * One image (poster, backdrop or still) of a movie or show. It knows how to pick the closest size TMDB
+ * offers, build a URL and download itself to a file.
+ */
 public class Image 
 {
     private double aspect_ratio;
@@ -26,36 +30,57 @@ public class Image
     private Configuration config;
     
     
+    /**
+     * @return The two letter language code of the text on the image, or an empty string if it has none
+     */
     public String getISO_639_1()
     {
         return this.iso_639_1;
     }
     
+    /**
+     * @return The number of user votes for the image
+     */
     public int getVoteCount()
     {
         return this.vote_count;
     }
     
+    /**
+     * @return The average user score of the image
+     */
     public double getVoteAverage()
     {
         return this.vote_average;
     }
     
+    /**
+     * @return The height of the original image in pixels
+     */
     public int getHeight()
     {
         return this.height;
     }
     
+    /**
+     * @return The width of the original image in pixels
+     */
     public int getWidth()
     {
         return this.width;
     }
     
+    /**
+     * @return The file path TMDB gives the image, including the leading slash, for example {@code /abc123.jpg}
+     */
     public String getFileName()
     {
         return this.file_path;
     }
     
+    /**
+     * @return The file extension to save the image with. {@code jpg} if it cannot be worked out
+     */
     public String getFileExt()
     {
         String ext = "jpg";
@@ -89,9 +114,11 @@ public class Image
     }
     
     /**
-     * Gets a size string closest to the given size
-     * @param size Requested width of image
-     * @return Closest request size
+     * Gets the size string closest to the requested width, using the size list for this image's type.
+     *
+     * @param size Requested width of the image in pixels
+     * @return The size, for example {@code w300} or {@code original}
+     * @throws RuntimeException If the image type is not poster, backdrop or stills
      */
     public String getValidSize(int size)
     {
@@ -114,6 +141,9 @@ public class Image
     }
     
     
+    /**
+     * Finds the poster size closest to the requested width. {@code original} is compared using the image's real width.
+     */
     private String getPosterSize(int requestedSize)
     {
         String [] sizes = config.getPosterSizes();
@@ -145,6 +175,9 @@ public class Image
         return retSize;
     }
     
+    /**
+     * Finds the still size closest to the requested width. {@code original} is compared using the image's real width.
+     */
     private String getStillSize(int requestedSize)
     {
         String [] sizes = config.getStillSizes();
@@ -176,6 +209,9 @@ public class Image
         return retSize;
     }
     
+    /**
+     * Finds the backdrop size closest to the requested width. {@code original} is compared using the image's real width.
+     */
     private String getBackdropSize(int requestedSize)
     {
         String [] sizes = config.getBackdropSizes();
@@ -207,6 +243,15 @@ public class Image
         return retSize;
     }
     
+    /**
+     * Builds an image from one entry of a {@code posters}, {@code backdrops} or {@code stills} array.
+     *
+     * @param data      The JSON text of the entry
+     * @param imageType The kind of image, which decides the size list
+     * @param config    The TMDB configuration
+     * @return The image
+     * @throws org.json.JSONException If {@code aspect_ratio}, {@code file_path}, {@code height}, {@code width}, {@code vote_count} or {@code vote_average} is missing
+     */
     public static Image parseString(String data, ImageType imageType, Configuration config) 
     {
         Image image = new Image();
@@ -234,6 +279,16 @@ public class Image
         return image;
     }
     
+    /**
+     * Downloads the image at the closest size to the requested width and writes it to a file. An
+     * existing file is deleted first and missing parent folders are created. The image is decoded and
+     * written again, not copied byte for byte.
+     *
+     * @param file      The file to write
+     * @param sizeWidth The requested width in pixels
+     * @throws MalformedURLException If the image URL is invalid
+     * @throws IOException If the download or the write fails
+     */
     public void saveImage(File file, int sizeWidth) throws MalformedURLException, IOException
     {
         URL url = new URL(this.getURL(sizeWidth));

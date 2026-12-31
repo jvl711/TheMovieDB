@@ -7,6 +7,9 @@ import jvl.tmdb.AbstractTMDBModel;
 import org.json.JSONObject;
 
 
+/**
+ * One episode of a season, from the {@code episodes} array of a season response.
+ */
 public class Episode extends AbstractTMDBModel<Episode>
 {
     private String air_date;
@@ -22,63 +25,110 @@ public class Episode extends AbstractTMDBModel<Episode>
     private int vote_count;
     
 
+    /**
+     * @return The air date as {@code YYYY-MM-DD}, or an empty string if unknown
+     */
     public String getAirDate() 
     {
         return air_date;
     }
     
+    /**
+     * @return The episode number within the season
+     */
     public int getEpisodeNumber() 
     {
         return episode_number;
     }
     
+    /**
+     * @return The episode title
+     */
     public String getName() 
     {
         return name;
     }
 
+    /**
+     * @return The episode summary. May be empty
+     */
     public String getOverview() 
     {
         return overview;
     }
 
+    /**
+     * @return The production code, or an empty string if there is none
+     */
     public String getProductionCode() 
     {
         return production_code;
     }
 
+    /**
+     * @return The number of the season the episode belongs to
+     */
     public int getSeasonNumber()
     {
             
         return season_number;
     }
 
+    /**
+     * @return The path of the still image, to use with the image base URL and a size. Empty if there is none
+     */
     public String getStillPath() 
     {
         return still_path;
     }
 
+    /**
+     * @return The average user score, 0 to 10
+     */
     public double getVoteAverage() 
     {
         return vote_average;
     }
 
+    /**
+     * @return The number of user votes
+     */
     public int getVoteCount() 
     {
         return vote_count;
     }
 
 
+    /**
+     * Builds an episode from the JSON of one {@code episodes} entry. (Named {@code parseString} rather than
+     * {@code parse} like the other models.)
+     *
+     * @param data   The JSON text of the entry
+     * @param config The TMDB configuration
+     * @return The episode
+     * @throws org.json.JSONException If {@code episode_number}, {@code name}, {@code overview}, {@code id}, {@code season_number}, {@code vote_average} or {@code vote_count} is missing
+     */
     public static Episode parseString(String data, Configuration config) 
     {
         return new Episode().constructModel(data, config);
     }
     
+    /**
+     * Builds an episode from a file that holds the JSON of one {@code episodes} entry.
+     *
+     * @param data   The file to read
+     * @param config The TMDB configuration
+     * @return The episode
+     * @throws IOException If the file cannot be read
+     */
     public static Episode parseString(File data, Configuration config) throws IOException 
     {
         return new Episode().constructModel(data, config);
     }
 
+    /**
+     * Reads the fields of the episode. The required keys are listed on {@link #parseString(String, Configuration)}.
+     */
     @Override
     protected Episode constructModel(String data, Configuration config) 
     {

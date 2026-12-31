@@ -8,6 +8,11 @@ import jvl.tmdb.AbstractTMDBModel;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+/**
+ * A season of a show. It comes from two places: the {@code seasons} list of the show details (no
+ * episodes) or the season details call (with episodes). {@link #getEpisodes()} is null in the first
+ * case.
+ */
 public class Season extends AbstractTMDBModel<Season>
 {
     private String air_date;
@@ -18,38 +23,59 @@ public class Season extends AbstractTMDBModel<Season>
     private int season_number;
     private ArrayList<Episode> episodes;
     
+    /**
+     * @return The date the season first aired as {@code YYYY-MM-DD}, or an empty string if unknown
+     */
     public String getAirDate() 
     {
         return air_date;
     }
 
+    /**
+     * @return The number of episodes. When the episodes were loaded this is the size of that list
+     */
     public int getEpisodeCount() 
     {
         return episode_count;
     }
 
 
+    /**
+     * @return The TMDB season ID. Same as {@link #getTmdbID()}
+     */
     public int getTmdb_id() 
     {
         return tmdb_id;
     }
     
+    /**
+     * @return The season title, for example {@code Season 1}
+     */
     public String getName() 
     {
         return name;
     }
     
+    /**
+     * @return The season summary. May be empty
+     */
     public String getOverview() 
     {
         return overview;
     }
 
+    /**
+     * @return The path of the season poster, to use with the image base URL and a size. Empty if there is none
+     */
     public String getPosterPath()
     {
         return poster_path;
     }
 
     
+    /**
+     * @return The season number. 0 is used for specials
+     */
     public int getSeasonNumber() 
     {
         return season_number;
@@ -66,6 +92,11 @@ public class Season extends AbstractTMDBModel<Season>
         return episodes;
     }
     
+    /**
+     * @param episodeNumber The episode number within the season
+     * @return The episode, or null if the season has no such episode
+     * @throws NullPointerException If the season was loaded without episodes; check {@link #getEpisodes()} first
+     */
     public Episode getEpisode(int episodeNumber)
     {
         for(int i = 0; i < episodes.size(); i++)
@@ -79,6 +110,11 @@ public class Season extends AbstractTMDBModel<Season>
         return null;
     }
     
+    /**
+     * @param episodeNumber The episode number within the season
+     * @return True if the season has that episode
+     * @throws NullPointerException If the season was loaded without episodes; check {@link #getEpisodes()} first
+     */
     public boolean hasEpisode(int episodeNumber)
     {
         for(int i = 0; i < episodes.size(); i++)
@@ -92,16 +128,35 @@ public class Season extends AbstractTMDBModel<Season>
         return false;
     }
 
+    /**
+     * Builds a season from the show's {@code seasons} entry or from the season details response.
+     *
+     * @param data   The JSON text
+     * @param config The TMDB configuration
+     * @return The season
+     * @throws org.json.JSONException If {@code id}, {@code name} or {@code season_number} is missing, or if there is neither {@code episode_count} nor an {@code episodes} array
+     */
     public static Season parse(String data, Configuration config) 
     {
         return new Season().constructModel(data, config);
     }
     
+    /**
+     * Builds a season from a saved response.
+     *
+     * @param data   The file to read
+     * @param config The TMDB configuration
+     * @return The season
+     * @throws IOException If the file cannot be read
+     */
     public static Season parse(File data, Configuration config) throws IOException 
     {
         return new Season().constructModel(data, config);
     }
     
+    /**
+     * Reads the fields of the season. If the JSON has an {@code episode_count} it is treated as a show entry without episodes, otherwise the {@code episodes} array is read.
+     */
     @Override
     protected Season constructModel(String data, Configuration config)
     {

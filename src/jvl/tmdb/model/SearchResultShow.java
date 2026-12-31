@@ -4,6 +4,10 @@ package jvl.tmdb.model;
 import org.json.JSONObject;
 
 
+/**
+ * One TV show from a show search. It has only the basic fields; use the show details call for the
+ * rest.
+ */
 public class SearchResultShow 
 {
     private String poster_path;
@@ -18,21 +22,38 @@ public class SearchResultShow
     private String name;
     private String original_name;
     
+    /**
+     * @return The show title
+     */
     public String getName()
     {
         return this.name;
     }
     
+    /**
+     * @return The show summary, or an empty string if there is none
+     */
     public String getOverview()
     {
         return this.overview;
     }
             
+    /**
+     * @return The TMDB show ID
+     */
     public int getTmdbID() 
     {
         return tmdb_id;
     }
     
+    /**
+     * Builds a result from one entry of the {@code results} array. Popularity and vote average are
+     * {@code NaN} when missing.
+     *
+     * @param data The JSON text of the entry
+     * @return The result
+     * @throws org.json.JSONException If {@code id}, {@code name} or {@code original_name} is missing
+     */
     public static SearchResultShow parseString(String data)
     {
         SearchResultShow resultShow = new SearchResultShow();

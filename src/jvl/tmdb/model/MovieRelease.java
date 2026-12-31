@@ -9,6 +9,8 @@ import jvl.tmdb.AbstractTMDBObject;
 import org.json.JSONObject;
 
 /**
+ * One release of a movie in one country, with its certification (parental rating). Built from one
+ * entry of the {@code release_dates} array inside a country in the movie release dates response.
  *
  * @author jvl711
  */
@@ -27,6 +29,14 @@ public class MovieRelease extends AbstractTMDBObject
     private String releaseDate;
     private String note;
     
+    /**
+     * Builds a release from one {@code release_dates} entry.
+     *
+     * @param data        The JSON text of the entry
+     * @param countryCode The country the entry was listed under, for example {@code US}
+     * @param config      The TMDB configuration
+     * @return The release
+     */
     public static MovieRelease parseString(String data, String countryCode, Configuration config) 
     {
         MovieRelease release = new MovieRelease();

@@ -6,13 +6,21 @@
 package jvl.tmdb.model;
 
 /**
+ * The kind of item a search returns. It tells {@link SearchResults#parseString(String, SearchResultType, String)}
+ * which result class to build.
  *
  * @author jolewis
  */
 public enum SearchResultType 
 {
 
+    /**
+     * A movie search.
+     */
     MOVIE(1),
+    /**
+     * A TV show search.
+     */
     SHOWS(2);
     
     int value;

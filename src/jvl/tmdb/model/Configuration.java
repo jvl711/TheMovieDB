@@ -5,6 +5,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
+ * The TMDB API configuration: the base URLs and the allowed sizes for images. Fetched once and passed
+ * to every model so it can build image URLs.
+ *
  * @see <a href="https://developers.themoviedb.org/3/configuration/get-api-configuration">https://developers.themoviedb.org/3/configuration/get-api-configuration</a>
  * @author jvl711
  */
@@ -96,6 +99,15 @@ public class Configuration
         return this.still_sizes;
     }
     
+    /**
+     * Builds the configuration from the response of the configuration call. The poster, backdrop and
+     * still size lists are fixed in code (w45 to w1280 and original) instead of read from the response,
+     * because TMDB serves more sizes than it reports.
+     *
+     * @param data The JSON text of the response
+     * @return The configuration
+     * @throws org.json.JSONException If {@code images}, {@code base_url}, {@code secure_base_url}, {@code logo_sizes}, {@code profile_sizes} or {@code change_keys} is missing
+     */
     public static Configuration parseString(String data)
     {
         Configuration config = new Configuration();

@@ -10,6 +10,10 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/**
+ * The details of a TV show, from the {@code tv/{id}} call. Content ratings are separate, see
+ * {@link ShowContentRatings}.
+ */
 public class TV extends AbstractTMDBModel<TV>
 {
 
@@ -43,6 +47,9 @@ public class TV extends AbstractTMDBModel<TV>
     
     private ArrayList<Season> seasons = new ArrayList();
     
+    /**
+     * @return The genre names, in no particular order. Empty if there are none
+     */
     public String [] getGenres()
     {
         String [] values = new String[this.genres.size()];
@@ -52,16 +59,26 @@ public class TV extends AbstractTMDBModel<TV>
         return values;
     }
 
+    /**
+     * @return The live map of TMDB genre ID to genre name
+     */
     public HashMap<Integer, String> getGenresRaw()
     {
         return this.genres;
     }
     
+    /**
+     * @return The live list of seasons from the show details. These have no episodes
+     */
     public ArrayList<Season> getSeasons()
     {
         return seasons;
     }
     
+    /**
+     * @param seasonNumber The season number
+     * @return True if the number is not above the number of seasons the show has. No lower limit is checked
+     */
     public boolean hasSeason(int seasonNumber)
     {
         if(this.getNumberOfSeasons() < seasonNumber)
@@ -72,14 +89,18 @@ public class TV extends AbstractTMDBModel<TV>
         return true;
     }
     
+    /**
+     * @return The path of the backdrop, to use with the image base URL and a size. Empty if there is none
+     */
     public String getBackdropPath() 
     {
         return backdrop_path;
     }
     
-    /***
-     * First episode runtime in list
-     * @return Episode runtime or 0 if one is not defined
+    /**
+     * Gets the first runtime in the list TMDB reports.
+     *
+     * @return The episode runtime in minutes, or 0 if none is defined
      */
     public int getEpisodeRuntime() 
     {
@@ -94,101 +115,171 @@ public class TV extends AbstractTMDBModel<TV>
         }
     }
 
+    /**
+     * @return The date the show first aired as {@code YYYY-MM-DD}, or an empty string if unknown
+     */
     public String getFirstAirDate() 
     {
         return first_air_date;
     }
 
+    /**
+     * @return The official web site. May be empty
+     */
     public String getHomepage() 
     {
         return homepage;
     }
 
+    /**
+     * @return The TMDB show ID. Same as {@link #getTmdbID()}
+     */
     public int getTmdb_id() 
     {
         return tmdb_id;
     }
 
+    /**
+     * @return True if the show is still in production
+     */
     public boolean isInProduction() 
     {
         return in_production;
     }
 
+    /**
+     * @return The date of the last aired episode as {@code YYYY-MM-DD}
+     */
     public String getLastAirDate() 
     {
         return last_air_date;
     }
 
+    /**
+     * @return The show title
+     */
     public String getName() 
     {
         return name;
     }
 
+    /**
+     * @return The number of episodes TMDB lists
+     */
     public int getNumberOfEpisodes() 
     {
         return number_of_episodes;
     }
 
+    /**
+     * @return The number of seasons TMDB lists
+     */
     public int getNumberOfSeasons() 
     {
         return number_of_seasons;
     }
 
+    /**
+     * @return The two letter code of the original language
+     */
     public String getOriginalLanguage() 
     {
         return original_language;
     }
 
+    /**
+     * @return The title in the original language
+     */
     public String getOriginalName() 
     {
         return original_name;
     }
 
+    /**
+     * @return The show summary
+     */
     public String getOverview() 
     {
         return overview;
     }
 
+    /**
+     * @return The TMDB popularity score
+     */
     public double getPopularity() 
     {
         return popularity;
     }
 
+    /**
+     * @return The path of the poster, to use with the image base URL and a size. Empty if there is none
+     */
     public String getPosterPath() 
     {
         return poster_path;
     }
 
+    /**
+     * @return The production status, for example {@code Returning Series} or {@code Ended}
+     */
     public String getStatus() 
     {
         return status;
     }
 
+    /**
+     * @return The show type, for example {@code Scripted} or {@code Miniseries}
+     */
     public String getType() 
     {
         return type;
     }
     
+    /**
+     * @return The average user score, 0 to 10
+     */
     public double getVoteAverage() 
     {
         return vote_average;
     }
 
+    /**
+     * @return The number of user votes
+     */
     public int getVoteCount() 
     {
         return vote_count;
     }
 
+    /**
+     * Builds a show from the response of the show details call.
+     *
+     * @param data   The JSON text
+     * @param config The TMDB configuration
+     * @return The show
+     * @throws org.json.JSONException If a required key is missing: {@code episode_run_time}, {@code genres}, {@code homepage}, {@code id}, {@code in_production}, {@code last_air_date}, {@code name}, {@code number_of_episodes}, {@code number_of_seasons}, {@code original_language}, {@code original_name}, {@code overview}, {@code popularity}, {@code seasons}, {@code status}, {@code type}, {@code vote_average} or {@code vote_count}
+     */
     public static TV parse(String data, Configuration config) 
     {
         return new TV().constructModel(data, config);
     }
     
+    /**
+     * Builds a show from a saved response.
+     *
+     * @param data   The file to read
+     * @param config The TMDB configuration
+     * @return The show
+     * @throws IOException If the file cannot be read
+     */
     public static TV parse(File data, Configuration config) throws IOException 
     {
         return new TV().constructModel(data, config);
     }
 
+    /**
+     * Reads the fields of the show. The required keys are listed on {@link #parse(String, Configuration)}.
+     */
     @Override
     protected TV constructModel(String data, Configuration config)
     {

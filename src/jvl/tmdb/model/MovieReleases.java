@@ -13,6 +13,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
+ * The releases of a movie in every country, from the {@code release_dates} call. Use
+ * {@link #getParentalRating()} to get the United States certification.
  *
  * @author jvl711
  */
@@ -20,6 +22,9 @@ public class MovieReleases extends AbstractTMDBModel<MovieReleases>
 {
     private ArrayList<MovieRelease> releases;
     
+    /**
+     * @return The releases for all countries, in the order TMDB lists them
+     */
     public ArrayList<MovieRelease> getReleases()
     {
         return this.releases;
@@ -51,11 +56,26 @@ public class MovieReleases extends AbstractTMDBModel<MovieReleases>
         return cert;
     }
     
+    /**
+     * Builds the releases from a response.
+     *
+     * @param data   The JSON text
+     * @param config The TMDB configuration
+     * @return The releases
+     */
     public static MovieReleases parse(String data, Configuration config) 
     {
         return new MovieReleases().constructModel(data, config);
     }
     
+    /**
+     * Builds the releases from a saved response.
+     *
+     * @param data   The file to read
+     * @param config The TMDB configuration
+     * @return The releases
+     * @throws IOException If the file cannot be read
+     */
     public static MovieReleases parse(File data, Configuration config) throws IOException 
     {
         return new MovieReleases().constructModel(data, config);

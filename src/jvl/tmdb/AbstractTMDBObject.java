@@ -8,6 +8,13 @@ package jvl.tmdb;
 import java.io.File;
 
 
+/**
+ * Base class for small TMDB objects that are one entry inside a larger response (for example a single
+ * release date or content rating). Unlike {@link AbstractTMDBModel} these objects are not saved to
+ * the cache on their own, so there is nothing shared to put here yet.
+ *
+ * @param <T> The concrete object type
+ */
 public abstract class AbstractTMDBObject<T>
 {
 

@@ -14,6 +14,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/**
+ * The posters, backdrops and stills of a movie, show, season or episode, from the {@code images} call.
+ */
 public class Images extends AbstractTMDBModel<Images>
 {
     
@@ -23,6 +26,9 @@ public class Images extends AbstractTMDBModel<Images>
     
     private Configuration config;
     
+    /**
+     * Creates an empty image list. Use {@link #parse(String, Configuration)} to get a filled one.
+     */
     public Images()
     {
         posters = new ArrayList();
@@ -30,14 +36,20 @@ public class Images extends AbstractTMDBModel<Images>
         stills = new ArrayList();
     }
     
+    /**
+     * @return The live list of posters, never null
+     */
     public ArrayList<Image> getPosters()
     {
         return posters;
     }
     
     /**
-     * Looks for highest rated poster
-     * @return 
+     * Finds the best poster: the highest rated one whose language is English or has no language. If none
+     * qualifies, which includes images that have no votes, the first poster is returned.
+     *
+     * @return The best poster
+     * @throws IndexOutOfBoundsException If there are no posters; check {@link #getPosters()} first
      */
     public Image getPoster()
     {
@@ -57,6 +69,10 @@ public class Images extends AbstractTMDBModel<Images>
         return posters.get(poster);
     }
     
+    /**
+     * @param name The file name of the poster, as returned by {@link Image#getFileName()}. Case is ignored
+     * @return The matching poster, or null if there is none
+     */
     public Image getPoster(String name)
     {
         for(int i = 0; i < this.posters.size(); i++)
@@ -73,11 +89,21 @@ public class Images extends AbstractTMDBModel<Images>
     }
     
     
+    /**
+     * @return The live list of backdrops, never null
+     */
     public ArrayList<Image> getBackdrops()
     {
         return backdrops;
     }
     
+    /**
+     * Finds the best backdrop: the highest rated one whose language is English or has no language. If none
+     * qualifies, which includes images that have no votes, the first backdrop is returned.
+     *
+     * @return The best backdrop
+     * @throws IndexOutOfBoundsException If there are no backdrops; check {@link #getBackdrops()} first
+     */
     public Image getBackdrop()
     {
         int backdrop = 0;
@@ -97,6 +123,10 @@ public class Images extends AbstractTMDBModel<Images>
         return backdrops.get(backdrop);
     }
     
+    /**
+     * @param name The file name of the backdrop, as returned by {@link Image#getFileName()}. Case is ignored
+     * @return The matching backdrop, or null if there is none
+     */
     public Image getBackdrop(String name)
     {
         for(int i = 0; i < this.backdrops.size(); i++)
@@ -112,11 +142,18 @@ public class Images extends AbstractTMDBModel<Images>
         return null;
     }
     
+    /**
+     * @return The live list of stills, never null
+     */
     public ArrayList<Image> getStills()
     {
         return stills;
     }
     
+    /**
+     * @param name The file name of the still, as returned by {@link Image#getFileName()}. Case is ignored
+     * @return The matching still, or null if there is none
+     */
     public Image getStill(String name)
     {
         for(int i = 0; i < this.stills.size(); i++)
@@ -132,6 +169,13 @@ public class Images extends AbstractTMDBModel<Images>
         return null;
     }
     
+    /**
+     * Finds the best still: the highest rated one whose language is English or has no language. If none
+     * qualifies, which includes images that have no votes, the first still is returned.
+     *
+     * @return The best still
+     * @throws IndexOutOfBoundsException If there are no stills; check {@link #getStills()} first
+     */
     public Image getStill()
     {
         int still = 0;
@@ -151,16 +195,35 @@ public class Images extends AbstractTMDBModel<Images>
         return stills.get(still);
     }
     
+    /**
+     * Builds the image lists from a response.
+     *
+     * @param data   The JSON text
+     * @param config The TMDB configuration
+     * @return The images
+     * @throws org.json.JSONException If {@code id} is missing
+     */
     public static Images parse(String data, Configuration config)
     {
         return new Images().constructModel(data, config);
     }
 
+    /**
+     * Builds the image lists from a saved response.
+     *
+     * @param data   The file to read
+     * @param config The TMDB configuration
+     * @return The images
+     * @throws IOException If the file cannot be read
+     */
     public static Images parse(File data, Configuration config) throws IOException
     {
         return new Images().constructModel(data, config);
     }
     
+    /**
+     * Reads the {@code backdrops}, {@code posters} and {@code stills} arrays. Entries are added to the lists, so call it once on a new instance.
+     */
     @Override
     protected Images constructModel(String data, Configuration config) 
     {
